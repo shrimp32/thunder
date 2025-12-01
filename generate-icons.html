@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生成PWA图标</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 20px;
+        }
+        canvas {
+            border: 1px solid #ccc;
+            margin: 20px auto;
+            display: block;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>生成PWA图标</h1>
+    <canvas id="canvas" width="512" height="512"></canvas>
+    <button onclick="generateIcons()">生成图标</button>
+    
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        
+        // 绘制扫雷图标
+        function drawIcon() {
+            // 背景
+            ctx.fillStyle = '#4a6fa5';
+            ctx.fillRect(0, 0, 512, 512);
+            
+            // 绘制扫雷图案
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '300px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('💣', 256, 256);
+        }
+        
+        // 生成并下载图标
+        function generateIcons() {
+            drawIcon();
+            
+            // 生成不同尺寸的图标
+            const sizes = [192, 512];
+            sizes.forEach(size => {
+                const tempCanvas = document.createElement('canvas');
+                tempCanvas.width = size;
+                tempCanvas.height = size;
+                const tempCtx = tempCanvas.getContext('2d');
+                
+                // 缩放绘制
+                tempCtx.drawImage(canvas, 0, 0, size, size);
+                
+                // 下载图片
+                const link = document.createElement('a');
+                link.download = `pwa-${size}x${size}.png`;
+                link.href = tempCanvas.toDataURL('image/png');
+                link.click();
+            });
+            
+            // 生成苹果触摸图标
+            const appleCanvas = document.createElement('canvas');
+            appleCanvas.width = 180;
+            appleCanvas.height = 180;
+            const appleCtx = appleCanvas.getContext('2d');
+            appleCtx.drawImage(canvas, 0, 0, 180, 180);
+            
+            const appleLink = document.createElement('a');
+            appleLink.download = 'apple-touch-icon.png';
+            appleLink.href = appleCanvas.toDataURL('image/png');
+            appleLink.click();
+            
+            alert('图标生成完成！请将生成的图标文件放在项目根目录下。');
+        }
+        
+        // 初始化绘制
+        drawIcon();
+    </script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>扫雷游戏</title>
+    <!-- PWA相关标签 -->
+    <meta name="description" content="经典扫雷游戏，支持手机和电脑">
+    <meta name="theme-color" content="#4a6fa5">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <!-- iOS支持 -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="扫雷">
+  <script type="module" crossorigin src="/assets/index-CxFPBpsP.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-l9inbdha.css">
+<link rel="manifest" href="/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/registerSW.js"></script></head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <h1>扫雷</h1>
+            <div class="game-info">
+                <div class="info-item">
+                    <span class="label">剩余雷数:</span>
+                    <span id="mines-left">0</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">时间:</span>
+                    <span id="timer">0</span>
+                </div>
+            </div>
+        </header>
+        
+        <div class="game-controls">
+            <div class="difficulty-selector">
+                <label for="difficulty">难度:</label>
+                <select id="difficulty">
+                    <option value="easy">简单</option>
+                    <option value="medium" selected>中等</option>
+                    <option value="hard">困难</option>
+                </select>
+                <label for="rows">行数:</label>
+                <input type="number" id="rows" min="5" max="16" value="10">
+                <label for="cols">列数:</label>
+                <input type="number" id="cols" min="5" max="16" value="10">
+                <button id="new-game">新游戏</button>
+                <button id="hint">提示</button>
+            </div>
+        </div>
+        
+        <div class="scores-section">
+            <h3>最佳成绩 (${this.rows}x${this.cols})</h3>
+            <div id="scores-list" class="scores-list">
+                <!-- 成绩列表将通过JS动态生成 -->
+            </div>
+        </div>
+        
+        <main class="game-main">
+            <div id="board" class="board"></div>
+        </main>
+        
+        <div id="game-over" class="game-over hidden">
+            <div class="game-over-content">
+                <h2 id="game-result"></h2>
+                <button id="restart">重新开始</button>
+            </div>
+        </div>
+    </div>
+    
+</body>
+</html>
